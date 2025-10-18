@@ -1,46 +1,59 @@
-# Getting Started with Create React App
+# Thoughtful AI Support Agent
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple customer support chatbot that answers questions about Thoughtful AI's healthcare automation products.
 
-## Available Scripts
+## What it does
 
-In the project directory, you can run:
+This is a React app that helps answer common questions about Thoughtful AI's automation agents (EVA, CAM, and PHIL). It uses a basic keyword matching system to find relevant answers from a hardcoded knowledge base.
 
-### `npm start`
+## Quick Start
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```bash
+npm install
+npm start
+```
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Open http://localhost:3000 and start chatting!
 
-### `npm test`
+## Try these questions
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- "What does EVA do?"
+- "Tell me about CAM"
+- "How does PHIL work?"
+- "What are the benefits of using Thoughtful AI's agents?"
 
-### `npm run build`
+## How it works
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The app has 5 hardcoded Q&A pairs about Thoughtful AI's products. When you ask a question, it:
+1. Cleans up your input (lowercase, remove punctuation)
+2. Looks for matching keywords
+3. Returns the best match if it finds one
+4. Otherwise, gives you a helpful fallback response
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Tech used
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- React + TypeScript
+- @chatscope/chat-ui-kit-react for the chat UI
+- Custom similarity matching for questions
 
-### `npm run eject`
+## Project structure
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```
+src/
+  agent.ts      - Question matching logic
+  data.ts       - The 5 Q&A pairs
+  types.ts      - TypeScript types
+  App.tsx       - Main chat interface
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Building for production
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+npm run build
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Notes
 
-## Learn More
+This was built as a coding challenge. The matching algorithm is pretty basic - it just looks for keyword overlaps. A real production system would probably use something more sophisticated, but this works well enough for the demo.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+The chat UI library (@chatscope) does most of the heavy lifting for the interface, which saved a lot of time. I just had to wire up the message handling and agent logic.
